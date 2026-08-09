@@ -717,16 +717,16 @@ window.addEventListener('load', () => {
 });
 const MODELS = [
   { backbone:"DeepSeek-R1-Distill-Qwen-7B",   tag:"Qwen-7B",   params:"7B",   cond:"Base", steps:"—",   repo:"deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", external:true },
-  { backbone:"DeepSeek-R1-Distill-Qwen-7B",   tag:"Qwen-7B",   params:"7B",   cond:"R1",   steps:"450", repo:"Md-Hakim/paper2-r1_answer_only-qwen7b-step450" },
-  { backbone:"DeepSeek-R1-Distill-Qwen-7B",   tag:"Qwen-7B",   params:"7B",   cond:"R3",   steps:"450", repo:"Md-Hakim/paper2-r3_answer_plus_termination_calibration-step450" },
+  { backbone:"DeepSeek-R1-Distill-Qwen-7B",   tag:"Qwen-7B",   params:"7B",   cond:"R1",   steps:"450", repo:"Md-Hakim/Deepseek_qwen_7b_Reward1" },
+  { backbone:"DeepSeek-R1-Distill-Qwen-7B",   tag:"Qwen-7B",   params:"7B",   cond:"R3",   steps:"450", repo:"Md-Hakim/Deepseek_qwen_7b_Reward3" },
   { backbone:"DeepSeek-R1-Distill-Llama-8B",  tag:"Llama-8B",  params:"8B",   cond:"Base", steps:"—",   repo:"deepseek-ai/DeepSeek-R1-Distill-Llama-8B", external:true },
-  { backbone:"DeepSeek-R1-Distill-Llama-8B",  tag:"Llama-8B",  params:"8B",   cond:"R1",   steps:"450", repo:"Md-Hakim/paper2-r1_answer_only-llama8b-step450" },
-  { backbone:"DeepSeek-R1-Distill-Llama-8B",  tag:"Llama-8B",  params:"8B",   cond:"R3",   steps:"450", repo:"Md-Hakim/paper2-r3_answer_plus_termination_calibration-llama8b-step450" },
+  { backbone:"DeepSeek-R1-Distill-Llama-8B",  tag:"Llama-8B",  params:"8B",   cond:"R1",   steps:"450", repo:"Md-Hakim/DeepSeek_llama_8b_Reward1" },
+  { backbone:"DeepSeek-R1-Distill-Llama-8B",  tag:"Llama-8B",  params:"8B",   cond:"R3",   steps:"450", repo:"Md-Hakim/DeepSeek_llama_8b_Reward3" },
   { backbone:"DeepSeek-R1-Distill-Qwen-1.5B", tag:"Qwen-1.5B", params:"1.5B", cond:"Base", steps:"—",   repo:"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B", external:true },
-  { backbone:"DeepSeek-R1-Distill-Qwen-1.5B", tag:"Qwen-1.5B", params:"1.5B", cond:"R1",   steps:"450", repo:"Md-Hakim/Deepseek_R1_training_1.5b_450" },
-  { backbone:"DeepSeek-R1-Distill-Qwen-1.5B", tag:"Qwen-1.5B", params:"1.5B", cond:"R3",   steps:"450", repo:"Md-Hakim/paper2-r3_answer_plus_termination_calibration-qwen1_5b-step450" },
+  { backbone:"DeepSeek-R1-Distill-Qwen-1.5B", tag:"Qwen-1.5B", params:"1.5B", cond:"R1",   steps:"450", repo:"Md-Hakim/DeepSeek_qwen_1.5b_Reward1" },
+  { backbone:"DeepSeek-R1-Distill-Qwen-1.5B", tag:"Qwen-1.5B", params:"1.5B", cond:"R3",   steps:"450", repo:"Md-Hakim/DeepSeek_qwen_1.5b_Reward3" },
   { backbone:"DECS-7B",                        tag:"DECS-7B",   params:"7B",   cond:"Base", steps:"—",   repo:"pixas/DECS_7B", external:true },
-  { backbone:"DECS-7B",                        tag:"DECS-7B",   params:"7B",   cond:"R3",   steps:"450", repo:"Md-Hakim/paper2-decs_r3-step450" },
+  { backbone:"DECS-7B",                        tag:"DECS-7B",   params:"7B",   cond:"R3",   steps:"450", repo:"Md-Hakim/Decs_Reward3" },
 ];
 const tbody = document.getElementById('model-table-body');
 function bc(c){ return c==="R1"?"badge r1":c==="R3"?"badge r3":"badge base"; }
