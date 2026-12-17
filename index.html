@@ -32,7 +32,8 @@ a:hover{text-decoration:underline}
 .mono{font-family:var(--mono)}
 /* ---------- nav ---------- */
 nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(13,19,17,.0);transition:background .3s,box-shadow .3s,backdrop-filter .3s}
-nav.top.solid{background:rgba(247,245,239,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--rule)}
+nav.top.dim{background:rgba(13,19,17,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+nav.top.solid{background:rgba(247,245,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--rule)}
 nav.top .in{max-width:var(--maxw);margin:0 auto;padding:0 28px;height:56px;display:flex;align-items:center;gap:22px}
 nav.top .brand{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--darkink);font-weight:600;white-space:nowrap}
 nav.top.solid .brand{color:var(--ink)}
@@ -564,7 +565,7 @@ function rangeFill(r){ r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*
 (function(){
   const nav=$('#nav'), prog=$('#progress'), hero=$('header.hero'), links=$$('nav .links a');
   const secs=links.map(a=>$(a.getAttribute('href')));
-  function on(){ const y=scrollY; nav.classList.toggle('solid', y>hero.offsetHeight-70);
+  function on(){ const y=scrollY, past=y>hero.offsetHeight-70; nav.classList.toggle('solid', past); nav.classList.toggle('dim', !past && y>8);
     prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
     let cur=-1; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<140) cur=i; }); links.forEach((a,i)=>a.classList.toggle('on',i===cur)); }
   addEventListener('scroll',on,{passive:true}); on();
