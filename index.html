@@ -176,6 +176,7 @@ svg text{font-family:var(--mono)}
 .callout .n{font-family:var(--serif);font-size:50px;font-weight:600;color:var(--r3d);line-height:1}
 .callout .l{font-size:14.5px;color:var(--ink2);margin-top:10px}
 .callout .arrow{font-family:var(--serif);font-size:26px;color:var(--r3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 /* reward lab */
 .lab-grid{display:grid;grid-template-columns:360px 1fr;gap:24px}
 .formula{font-size:17px;overflow-x:auto;padding:6px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 56px}
@@ -240,7 +241,7 @@ footer .t{font-family:var(--serif);font-size:20px;color:var(--darkink);margin-bo
 /* responsive */
 @media (max-width:920px){
   .stats .grid{grid-template-columns:repeat(2,1fr)} .stat:nth-child(2){border-right:none} .stat{border-bottom:1px solid var(--rule2)}
-  .abs,.forced-grid,.lab-grid{grid-template-columns:1fr}
+  .abs,.forced-grid,.lab-grid,.two{grid-template-columns:1fr}
   .findings,.scope{grid-template-columns:1fr}
   .props,.proto{grid-template-columns:repeat(2,1fr)}
   .multi{grid-template-columns:1fr}
@@ -380,7 +381,7 @@ footer .t{font-family:var(--serif);font-size:20px;color:var(--darkink);margin-bo
 
   <div class="card reveal" style="margin-top:22px">
     <div class="ctl" style="margin-bottom:6px"><b style="font-family:var(--serif);font-size:19px">Where the accuracy goes: completion, not capability</b></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px" class="two">
+    <div class="two">
       <div><svg id="dbSvg" width="100%" height="300"></svg>
         <div class="caption"><b>MATH-500 at 4,000 tokens.</b> ● overall accuracy, ■ accuracy on completed outputs only. Every model's completed outputs score 90.6–94.0%. The gaps between models are almost all in how often they finish.</div></div>
       <div><svg id="trSvg" width="100%" height="300"></svg>
@@ -536,6 +537,7 @@ const D = {"acc":{"gsm8k":{"base":[41.0,56.7,77.3,86.3,86.0],"r1":[16.3,41.0,86.
 const B = [300,500,1000,2000,4000], BL = ['300','500','1k','2k','4k'];
 const C = {base:'#8A8F98', r1:'#E09A2B', laser:'#3F6FB0', decs:'#8A63C4', r3:'#177245', ext:'#7D8794'};
 const NM = {base:'Base', r1:'R1 (corr.-only)', laser:'LASER-DE', decs:'DECS', r3:'R3 (ours)'};
+const SN = {base:'Base', r1:'R1', laser:'LASER-DE', decs:'DECS', r3:'R3'};
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fmt = n => n==null?'—':Math.round(n).toLocaleString('en-US');
@@ -692,8 +694,8 @@ $$('[data-count]').forEach(s=>{ whenSeen(s,()=>{ const to=+s.dataset.count, d=+s
     order.forEach((k,i)=>{ const cx=step*(i+.5);
       const base=el('rect',{x:cx-bw/2,width:bw,y:ih,height:0,rx:4,fill:C[k]},g);
       const gain=el('rect',{x:cx-bw/2,width:bw,y:ih,height:0,rx:4,fill:'url(#hatch)',stroke:'#D9A21B','stroke-width':1.5,'stroke-dasharray':'4 3'},g);
-      const v=txt(g,cx,ih,'',{'text-anchor':'middle','font-size':13,fill:'#15181C','font-weight':600});
-      const d=txt(g,cx,ih,'',{'text-anchor':'middle','font-size':12,fill:'#B07A08'});
+      const v=txt(g,cx,ih,'',{'text-anchor':'middle','font-size':W<540?10.5:13,fill:'#15181C','font-weight':600});
+      const d=txt(g,cx,ih,'',{'text-anchor':'middle','font-size':W<540?10:12,fill:'#B07A08'});
       txt(g,cx,ih+20,W<540?{base:'Base',r1:'R1',decs:'DECS',laser:'LASER',r3:'R3'}[k]:NM[k],{'text-anchor':'middle','font-size':12,fill:k==='r3'?C.r3:'#3A3F47','font-weight':k==='r3'?600:400});
       nodes[k]={base,gain,v,d,cx};
       hov(base,()=>`<b>${NM[k]}</b><br>${BL[bi]} budget · ${ds.toUpperCase()}<br>unforced: ${U(k)}%${SAME[ds]&&SAME[ds][k]&&SAME[ds][k][bi]!=null?' (same session)':''}<br>forced: ${D.forced[ds][k][bi]}%`);
@@ -724,14 +726,14 @@ $$('[data-count]').forEach(s=>{ whenSeen(s,()=>{ const to=+s.dataset.count, d=+s
 
 // ====================== DUMBBELL + TRUNCATION ======================
 function dumbbell(){
-  const svg=$('#dbSvg'); if(svg.clientWidth<120) return; svg.innerHTML=''; const W=svg.clientWidth,H=300,m={l:112,r:14,t:16,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const svg=$('#dbSvg'); if(svg.clientWidth<120) return; svg.innerHTML=''; const W=svg.clientWidth,H=300,m={l:W<520?62:112,r:14,t:16,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
   const g=el('g',{transform:`translate(${m.l},${m.t})`},svg); const x=v=>(v-70)/30*iw;
   const order=['r3','laser','decs','r1','base'], step=ih/order.length;
   el('rect',{x:x(90.6),width:x(94.0)-x(90.6),y:-6,height:ih+6,fill:'#E2F1E8'},g);
   txt(g,(x(90.6)+x(94))/2,ih+28,'90.6–94.0',{'text-anchor':'middle','font-size':11,fill:C.r3});
   const ga=el('g',{class:'axis grid'},g); [70,75,80,85,90,95,100].forEach(v=>{ el('line',{x1:x(v),x2:x(v),y1:-6,y2:ih},ga); txt(ga,x(v),ih+14,v,{'text-anchor':'middle'}); });
   order.forEach((k,i)=>{ const cy=step*(i+.5), o=D.acc.math[k][4], a=D.ac4k.math[k];
-    txt(g,-10,cy+4,NM[k],{'text-anchor':'end','font-size':12,fill:k==='r3'?C.r3:'#3A3F47','font-weight':k==='r3'?600:400});
+    txt(g,-10,cy+4,W<520?SN[k]:NM[k],{'text-anchor':'end','font-size':12,fill:k==='r3'?C.r3:'#3A3F47','font-weight':k==='r3'?600:400});
     const ln=el('line',{x1:x(o),x2:x(o),y1:cy,y2:cy,stroke:C[k],'stroke-width':3,opacity:.45},g);
     el('circle',{cx:x(o),cy,r:6,fill:C[k]},g);
     const sq=el('rect',{x:x(o)-6,y:cy-6,width:12,height:12,fill:'#fff',stroke:C[k],'stroke-width':2.5,rx:1.5},g);
@@ -745,13 +747,14 @@ function truncChart(){
   const g=el('g',{transform:`translate(${m.l},${m.t})`},svg); const x=i=>i/4*iw, y=v=>ih-v/100*ih;
   const ga=el('g',{class:'axis grid'},g); [0,25,50,75,100].forEach(v=>{ el('line',{x1:0,x2:iw,y1:y(v),y2:y(v)},ga); txt(ga,-8,y(v)+4,v+'%',{'text-anchor':'end'}); });
   BL.forEach((b,i)=>txt(ga,x(i),ih+16,b,{'text-anchor':'middle'}));
+  const labs=['base','r1','decs','laser','r3'].map(k=>({k,y:y(D.trunc.math[k][4])+4})).sort((a,b)=>a.y-b.y); for(let i=1;i<labs.length;i++) if(labs[i].y-labs[i-1].y<13) labs[i].y=labs[i-1].y+13; const over=labs[labs.length-1].y-(ih+4); if(over>0) labs.forEach(l=>l.y-=over); const LY={}; labs.forEach(l=>LY[l.k]=l.y);
   ['base','r1','decs','laser','r3'].forEach(k=>{ const v=D.trunc.math[k];
-    if(k==='base'){ [0,4].forEach(i=>{ const d=el('path',{d:`M${x(i)},${y(v[i])-6}l6,6l-6,6l-6,-6z`,fill:'#fff',stroke:C.base,'stroke-width':2},g); hov(d,`<b>Base</b> · ${BL[i]}: ${v[i]}% truncated`); }); txt(g,x(4)+10,y(v[4])+4,'Base',{'font-size':11,fill:C.base}); return; }
+    if(k==='base'){ [0,4].forEach(i=>{ const d=el('path',{d:`M${x(i)},${y(v[i])-6}l6,6l-6,6l-6,-6z`,fill:'#fff',stroke:C.base,'stroke-width':2},g); hov(d,`<b>Base</b> · ${BL[i]}: ${v[i]}% truncated`); }); txt(g,x(4)+10,LY.base,'Base',{'font-size':11,fill:C.base}); return; }
     const p=el('path',{d:v.map((u,i)=>(i?'L':'M')+x(i)+','+y(u)).join(''),fill:'none',stroke:C[k],'stroke-width':k==='r3'?3:2},g);
     const len=p.getTotalLength(); p.style.strokeDasharray=len; p.style.strokeDashoffset=len;
     whenSeen(svg,()=>animate(1300,t=>p.style.strokeDashoffset=len*(1-t)));
     v.forEach((u,i)=>{ const c=el('circle',{cx:x(i),cy:y(u),r:k==='r3'?4.5:3.5,fill:C[k]},g); hov(c,`<b>${NM[k]}</b> · ${BL[i]}: ${u}% truncated`); });
-    const ly={r3:0,laser:-7,decs:7,r1:0}[k]; txt(g,x(4)+10,y(v[4])+4+ly*1.6,NM[k].replace(' (corr.-only)',''),{'font-size':11,fill:C[k],'font-weight':k==='r3'?600:400});
+    txt(g,x(4)+10,LY[k],SN[k],{'font-size':11,fill:C[k],'font-weight':k==='r3'?600:400});
   });
 }
 
@@ -761,7 +764,7 @@ function truncChart(){
   const keys=['r3','laser','decs','r1','base','dler','lcr1','arora','adapt'];
   const rows={};
   keys.forEach(k=>{ const r=document.createElement('div'); r.className='row'+(D.ext[k]?' ext':'');
-    r.innerHTML=`<div class="nm ${k==='r3'?'r3':''}">${D.ext[k]?D.ext[k].name:NM[k]}</div><div class="track"><div class="bar" style="background-color:${D.ext[k]?'#AEB6C1':C[k]};width:0"></div><div class="val"></div></div>`;
+    r.innerHTML=`<div class="nm ${k==='r3'?'r3':''}">${D.ext[k]?(innerWidth<560?D.ext[k].name.replace('Arora & Zanette','Arora'):D.ext[k].name):(innerWidth<560?SN[k]:NM[k])}</div><div class="track"><div class="bar" style="background-color:${D.ext[k]?'#AEB6C1':C[k]};width:0"></div><div class="val"></div></div>`;
     race.appendChild(r); rows[k]=r; hov(r,()=>tipFor(k)); });
   race.insertAdjacentHTML('beforeend','');
   const extIdx={0:0,2:1,4:2};
@@ -781,7 +784,7 @@ function truncChart(){
       r.querySelector('.bar').style.width=w+'px'; const vv=r.querySelector('.val'); vv.style.left=w+'px';
       vv.textContent = met==='acc'||met==='trunc' ? v.toFixed(1)+'%' : fmt(v)+' tok'; if(i===0&&!nar) vv.textContent+= met==='acc'?'  ◆ best':'  ◆ fewest'; });
     miss.forEach((k,i)=>{ const r=rows[k]; r.style.transform=`translateY(${(have.length+i)*H}px)`; r.style.opacity=.65; r.classList.add('na');
-      r.querySelector('.bar').style.width='0px'; const vv=r.querySelector('.val'); vv.style.left='0px'; vv.textContent= D.ext[k]?'not evaluated at this budget':'not measured at this budget'; });
+      r.querySelector('.bar').style.width='0px'; const vv=r.querySelector('.val'); vv.style.left='0px'; vv.textContent= nar? 'n/a at this budget' : (D.ext[k]?'not evaluated at this budget':'not measured at this budget'); });
     hidden.forEach(k=>{ rows[k].style.opacity=0; rows[k].style.transform=`translateY(${(have.length+miss.length)*H}px)`; });
     $('#bxBig').innerHTML=fmt(B[bi])+'<small>TOKEN BUDGET</small>';
     const rank=have.indexOf('r3')+1, rv=val('r3');
@@ -874,7 +877,7 @@ function pgUpdate(pop){
 // ====================== RIBBONS ======================
 (function(){
   const box=$('#ribbons'); const order=['base','r1','laser','decs','r3'], mx=1281;
-  box.innerHTML=order.map(k=>{ const [rs,af,pct,o300]=D.ready[k]; return `<div class="ribbon" data-k="${k}"><div class="nm ${k==='r3'?'r3':''}">${NM[k]}</div><div class="tr"><div class="seg1" style="background:${C[k]}"></div><div class="seg2"></div><div class="star">★</div></div><div class="after ${k==='r3'?'r3':''}"><b>${af}</b> <span class="x">tok </span>after<br><span class="x" style="color:var(--faint)">${o300}% run &gt;300</span></div></div>`; }).join('')
+  box.innerHTML=order.map(k=>{ const [rs,af,pct,o300]=D.ready[k]; return `<div class="ribbon" data-k="${k}"><div class="nm ${k==='r3'?'r3':''}">${innerWidth<560?SN[k]:NM[k]}</div><div class="tr"><div class="seg1" style="background:${C[k]}"></div><div class="seg2"></div><div class="star">★</div></div><div class="after ${k==='r3'?'r3':''}"><b>${af}</b> <span class="x">tok </span>after<br><span class="x" style="color:var(--faint)">${o300}% run &gt;300</span></div></div>`; }).join('')
     + `<div class="rax" style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--faint);margin:6px 134px 0 134px"><span>0</span><span>median reasoning tokens →</span><span>1,281</span></div>`;
   function go(){ $$('.ribbon',box).forEach((r,i)=>{ const k=r.dataset.k; if(!D.ready[k]) return; const [rs,af]=D.ready[k], tw_=r.querySelector('.tr').clientWidth; const pre=(rs-af)/mx*tw_, tot=rs/mx*tw_;
     setTimeout(()=>{ r.classList.add('go'); r.querySelector('.seg1').style.width=pre+'px'; const s2=r.querySelector('.seg2'); s2.style.left=pre+'px'; s2.style.width=Math.max(2,tot-pre)+'px'; r.querySelector('.star').style.left=pre+'px'; },i*160);
