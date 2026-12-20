@@ -517,7 +517,7 @@ footer .t{font-family:var(--serif);font-size:20px;color:var(--darkink);margin-bo
   <div class="card reveal" style="padding:6px 10px;overflow-x:auto">
     <table class="models"><thead><tr><th>Backbone</th><th>Condition</th><th>Params</th><th>Steps</th><th>Checkpoint</th></tr></thead><tbody id="mdBody"></tbody></table>
   </div>
-  <div class="caption">↗ released by others · ◍ trained for this paper · dataset of all evaluation outputs: <a href="https://huggingface.co/datasets/Md-Hakim/Termination_Calibration_R3" target="_blank" rel="noopener">Md-Hakim/Termination_Calibration_R3</a></div>
+  <div class="caption">↗ released by others · ◍ trained for this paper · rollout dataset (base, R1 and R3 generations): <a href="https://huggingface.co/datasets/Md-Hakim/Termination_Calibration_R3" target="_blank" rel="noopener">Md-Hakim/Termination_Calibration_R3</a></div>
 </div></section>
 
 <footer><div class="wrap in">
@@ -529,7 +529,7 @@ footer .t{font-family:var(--serif);font-size:20px;color:var(--darkink);margin-bo
 const LINKS = {
   paper:   null,   // e.g. "https://openreview.net/forum?id=XXXX" (camera-ready)
   code:    null,   // e.g. "https://github.com/logicsame/Termination-Calibration-R3-"
-  models:  "https://huggingface.co/Md-Hakim",
+  models:  "#models",   // in-page link to the checkpoint table
   dataset: "https://huggingface.co/datasets/Md-Hakim/Termination_Calibration_R3",
 };
 // =====================================================================
@@ -559,7 +559,7 @@ function rangeFill(r){ r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*
 // ---------------- buttons ----------------
 (function(){
   const b=$('#btns');
-  const mk=(label,icon,url,primary)=> url ? `<a class="btn${primary?' primary':''}" href="${url}" target="_blank" rel="noopener">${icon} ${label}</a>` : `<span class="btn soon">${icon} ${label} <small>soon</small></span>`;
+  const mk=(label,icon,url,primary)=> url ? `<a class="btn${primary?' primary':''}" href="${url}"${url.startsWith('#')?'':' target="_blank" rel="noopener"'}>${icon} ${label}</a>` : `<span class="btn soon">${icon} ${label} <small>soon</small></span>`;
   b.innerHTML = mk('Paper','→',LINKS.paper,true)+mk('Code','$',LINKS.code)+mk('Models','◍',LINKS.models)+mk('Dataset','▤',LINKS.dataset)+`<a class="btn" href="#budgets">◐ Explore the results</a>`;
 })();
 
